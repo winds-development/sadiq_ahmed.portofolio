@@ -51,7 +51,6 @@
             position: relative;
         }
 
-        /* Loading Bar & Percentage Row */
         .loader-row {
             width: 100%;
             display: flex;
@@ -61,14 +60,12 @@
             position: relative;
         }
 
-        /* Loading Line Track */
         .loader-track-area {
             flex: 1;
             position: relative;
             height: 30px;
         }
 
-        /* Moving Black Marker */
         .loader-snail {
             position: absolute;
             bottom: 6px;
@@ -112,7 +109,6 @@
             transition: width 0.1s linear;
         }
 
-        /* Percentage on the right side */
         .loader-percentage {
             font-size: 16px;
             font-weight: 700;
@@ -213,7 +209,7 @@
             color: #ffffff;
         }
 
-        /* Hero Section */
+        /* Hero Section - Strict Uniform Viewport Scaling */
         .hero-section {
             position: relative;
             height: 100vh;
@@ -528,7 +524,7 @@
             text-transform: uppercase;
         }
 
-        /* 5th Section: Stats Bar */
+        /* Stats Section */
         .stats-section {
             width: 100%;
             background-color: #000000;
@@ -572,7 +568,7 @@
             color: #d1d5db;
         }
 
-        /* 6th Section: FAQ Section */
+        /* FAQ Section */
         .faq-section {
             width: 100%;
             background-color: #f9fafb;
@@ -667,7 +663,7 @@
             padding-bottom: 22px;
         }
 
-        /* 7th Section: Footer / Contact Info */
+        /* Footer */
         footer {
             width: 100%;
             background-color: #ffffff;
@@ -752,7 +748,6 @@
             margin-bottom: 35px;
         }
 
-        /* Black & White Social Buttons */
         .social-btn {
             width: 48px;
             height: 48px;
@@ -778,41 +773,6 @@
             text-align: center;
             font-weight: 500;
             letter-spacing: 0.5px;
-        }
-
-        /* Universal Responsive Media Queries */
-        @media (max-width: 992px) {
-            .text-line-1 { font-size: 14vw; }
-            .text-line-2 { font-size: 9.5vw; }
-            .skills-title, .projects-title { font-size: 6vw; }
-            .stat-number { font-size: 5vw; }
-            .stats-grid { grid-template-columns: repeat(2, 1fr); gap: 24px; }
-            .faq-title { font-size: 30px; }
-        }
-
-        @media (max-width: 768px) {
-            .text-line-1 { font-size: 15vw; }
-            .text-line-2 { font-size: 10vw; }
-            .character-image { height: 42vh; }
-            .about-container { flex-direction: column; align-items: flex-start; gap: 30px; }
-            .about-box { padding-left: 16px; width: 100%; }
-            .about-name { font-size: 24px; }
-            .about-description { font-size: 15px; }
-            .panda-image { width: 150px; }
-            .skills-grid, .projects-grid { grid-template-columns: 1fr; }
-            .skills-title, .projects-title { font-size: 8vw; }
-            .stat-number { font-size: 7vw; }
-            .stats-grid { grid-template-columns: repeat(2, 1fr); gap: 20px; }
-            
-            .project-flex { flex-direction: column-reverse; align-items: flex-start; gap: 20px; }
-            .project-flex-normal { flex-direction: column; }
-            .project-img-box { width: 100%; height: 220px; }
-            
-            nav { padding: 18px 20px; }
-            .about-section, .skills-section, .projects-section, .faq-section { padding: 70px 20px; }
-            .stats-section { padding: 35px 20px; }
-            .footer-top { flex-direction: column; gap: 30px; }
-            footer { padding: 40px 20px 25px 20px; }
         }
     </style>
 </head>
@@ -925,7 +885,7 @@
             
             <!-- Project 1: ZYRAX-BOT -->
             <div class="project-card featured-card">
-                <div class="project-flex project-flex-normal">
+                <div class="project-flex">
                     <div class="project-img-box">
                         <img src="https://i.postimg.cc/GttRhSFd/Screenshot-20260606-200116-Gallery.jpg" alt="Zyrax Bot Preview" referrerpolicy="no-referrer">
                     </div>
@@ -969,7 +929,7 @@
 
             <!-- Project 3: WEB SUITE -->
             <div class="project-card featured-card">
-                <div class="project-flex project-flex-normal">
+                <div class="project-flex">
                     <div class="project-img-box">
                         <img src="https://i.postimg.cc/L6fPHyNB/Screenshot-20260721-223453-Chrome.jpg" alt="Web Suite Preview" referrerpolicy="no-referrer">
                     </div>
@@ -1014,7 +974,7 @@
         </div>
     </section>
 
-    <!-- 5th Section: Stats Bar -->
+    <!-- Stats Section -->
     <section class="stats-section">
         <div class="stats-grid">
             <div class="stat-card">
@@ -1036,7 +996,7 @@
         </div>
     </section>
 
-    <!-- 6th Section: Frequently Asked Questions -->
+    <!-- FAQ Section -->
     <section class="faq-section" id="faq">
         <div class="faq-header">
             <h2 class="faq-title">Frequently Asked Questions</h2>
@@ -1044,7 +1004,6 @@
         </div>
 
         <div class="faq-container">
-            
             <div class="faq-item">
                 <button class="faq-question-btn">
                     How does the 24/7 hosting suite secure custom instances?
@@ -1084,11 +1043,10 @@
                     Standard Discord bots and web portals are deployed live within 10 to 30 minutes after configuration verification.
                 </div>
             </div>
-
         </div>
     </section>
 
-    <!-- 7th Section: Footer / Contact Info -->
+    <!-- Footer -->
     <footer>
         <div class="footer-top">
             <div class="footer-col">
@@ -1122,7 +1080,6 @@
     </footer>
 
     <script>
-        // Loading Screen Animation Logic (28% to 100%)
         let currentPercent = 28;
         const percentageEl = document.getElementById('loaderPercentage');
         const lineFillEl = document.getElementById('loaderLineFill');
@@ -1148,26 +1105,20 @@
             }
         }, 40);
 
-        // Interactive Accordion JS
         const faqItems = document.querySelectorAll('.faq-item');
-
         faqItems.forEach(item => {
             const btn = item.querySelector('.faq-question-btn');
-            
             btn.addEventListener('click', () => {
                 const isActive = item.classList.contains('active');
-                
                 faqItems.forEach(otherItem => {
                     otherItem.classList.remove('active');
                 });
-
                 if (!isActive) {
                     item.classList.add('active');
                 }
             });
         });
 
-        // 3-Dots Dropdown Menu JS
         const menuBtn = document.getElementById('menuBtn');
         const dropdownMenu = document.getElementById('dropdownMenu');
 
