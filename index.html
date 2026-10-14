@@ -2,8 +2,7 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <!-- YAHI HAI MAIN FIX: Screen ko 1024px par lock kar diya taaki mobile par exactly tab view aaye -->
-    <meta name="viewport" content="width=1024">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>Portfolio - Sadiq Ahmed</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
@@ -22,10 +21,9 @@
             color: #000000;
             font-family: 'Inter', sans-serif;
             scroll-behavior: smooth;
-            /* Yahan se wo ganda scroll lock hata diya hai */
         }
 
-        /* Loading Screen Styling */
+        /* Circular Loading Screen Styling */
         #loading-screen {
             position: fixed;
             top: 0;
@@ -38,109 +36,50 @@
             justify-content: center;
             align-items: center;
             z-index: 99999;
-            transition: opacity 0.5s ease, visibility 0.5s ease;
+            transition: opacity 0.4s ease, visibility 0.4s ease;
         }
 
-        .loader-content {
-            width: 400px;
-            max-width: 85vw;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            position: relative;
-        }
-
-        .loader-row {
-            width: 100%;
-            display: flex;
-            align-items: center;
-            gap: 15px;
-            margin-bottom: 12px;
-            position: relative;
-        }
-
-        .loader-track-area {
-            flex: 1;
-            position: relative;
-            height: 30px;
-        }
-
-        .loader-snail {
-            position: absolute;
-            bottom: 6px;
-            left: 0%;
-            width: 16px;
-            height: 16px;
-            background-color: #000000;
+        .circle-spinner {
+            width: 48px;
+            height: 48px;
+            border: 5px solid #e5e7eb;
+            border-top: 5px solid #000000;
             border-radius: 50%;
-            transform: translateX(-50%);
-            transition: left 0.1s linear;
-            box-shadow: 0 0 6px rgba(0,0,0,0.3);
+            animation: spin 0.8s linear infinite;
+            margin-bottom: 14px;
         }
 
-        .loader-snail::after {
-            content: '';
-            position: absolute;
-            top: -4px;
-            right: -2px;
-            width: 6px;
-            height: 6px;
-            background-color: #000000;
-            border-radius: 50%;
-        }
-
-        .loader-line-bg {
-            position: absolute;
-            bottom: 0;
-            left: 0;
-            width: 100%;
-            height: 5px;
-            background-color: #e5e7eb;
-            border-radius: 4px;
-            overflow: hidden;
-        }
-
-        .loader-line-fill {
-            height: 100%;
-            width: 0%;
-            background-color: #000000;
-            border-radius: 4px;
-            transition: width 0.1s linear;
-        }
-
-        .loader-percentage {
-            font-size: 16px;
-            font-weight: 700;
-            color: #000000;
-            font-family: 'Inter', sans-serif;
-            min-width: 45px;
-            text-align: right;
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
         }
 
         .loader-subtext {
-            font-size: 14px;
-            font-weight: 500;
+            font-size: 13px;
+            font-weight: 700;
             color: #6b7280;
             text-align: center;
-            letter-spacing: 0.3px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
         }
 
         /* Navbar */
         nav {
-            position: absolute;
+            position: fixed;
             top: 0;
             left: 0;
             width: 100%;
-            padding: 22px 40px;
+            padding: 18px 24px;
             display: flex;
             justify-content: space-between;
             align-items: center;
             z-index: 1000;
-            background-color: transparent;
+            background-color: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(8px);
         }
 
         .logo {
-            font-size: 20px;
+            font-size: 18px;
             font-weight: 700;
             letter-spacing: 2px;
             text-transform: uppercase;
@@ -154,7 +93,7 @@
         .menu-dots-btn {
             background: transparent;
             border: none;
-            font-size: 26px;
+            font-size: 24px;
             font-weight: 800;
             cursor: pointer;
             color: #000000;
@@ -211,60 +150,46 @@
         /* Hero Section */
         .hero-section {
             position: relative;
-            height: 100svh; /* Sirf ise svh kiya hai taaki mobile address bar se problem na ho */
             width: 100%;
             background-color: #ffffff;
-            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 140px 20px 70px 20px;
         }
 
         .bg-text-container {
-            position: absolute;
-            top: 38%;
-            left: 50%;
-            transform: translate(-50%, -50%);
             text-align: center;
             width: 100%;
-            z-index: 10;
+            max-width: 1200px;
             display: flex;
             flex-direction: column;
             align-items: center;
-            padding: 0 10px;
+            justify-content: center;
         }
 
         .text-line-1 { 
             font-family: 'Anton', Impact, sans-serif;
-            font-size: 14vw; 
-            line-height: 0.95; 
+            font-size: clamp(34px, 10vw, 120px); 
+            line-height: 1; 
             margin: 0; 
             text-transform: uppercase;
+            letter-spacing: 1px;
             white-space: nowrap;
         }
         
         .text-line-2 { 
             font-family: 'Anton', Impact, sans-serif;
-            font-size: 9.5vw; 
-            line-height: 0.95; 
-            margin: 0; 
-            margin-top: 10px; 
+            font-size: clamp(22px, 6.5vw, 80px); 
+            line-height: 1; 
+            margin: 10px 0 0 0; 
             text-transform: uppercase;
+            letter-spacing: 1px;
             white-space: nowrap;
-        }
-
-        .character-image {
-            position: absolute;
-            bottom: 0 !important; 
-            left: 50%;
-            transform: translateX(-50%);
-            height: 50vh;
-            max-height: 480px;
-            width: auto;
-            z-index: 20;
-            pointer-events: none; 
         }
 
         /* About Section */
         .about-section {
-            min-height: 100vh;
             width: 100%;
             display: flex;
             flex-direction: column;
@@ -273,49 +198,50 @@
             background-color: #ffffff;
             position: relative;
             z-index: 30;
-            border-top: 2px solid #e5e7eb; 
-            padding: 80px 20px;
+            border-top: 1px solid #e5e7eb; 
+            padding: 60px 20px;
         }
 
         .about-container {
             display: flex;
+            flex-direction: row;
             align-items: center;
-            justify-content: center;
-            gap: 40px;
+            justify-content: space-between;
+            gap: 20px;
             max-width: 1100px;
             width: 100%;
-            flex-wrap: wrap;
+            flex-wrap: nowrap;
         }
 
         .about-box {
-            border-left: 6px solid #ff0000;
-            padding-left: 20px;
-            max-width: 650px;
+            border-left: 5px solid #ff0000;
+            padding-left: 16px;
             flex: 1;
-            min-width: 280px;
+            min-width: 0;
         }
 
         .about-name {
-            font-size: 28px;
+            font-size: clamp(18px, 4.5vw, 26px);
             font-weight: 700;
             color: #000000;
             letter-spacing: 1px;
-            margin-bottom: 14px;
+            margin-bottom: 12px;
             text-transform: uppercase;
         }
 
         .about-description {
-            font-size: 16px;
+            font-size: clamp(13px, 3.2vw, 15px);
             color: #d97706;
             font-weight: 600;
             line-height: 1.6;
         }
 
         .panda-image {
-            width: 170px;
+            width: 110px;
             height: auto;
             object-fit: contain;
             border-radius: 12px;
+            flex-shrink: 0;
         }
 
         /* Skills Section */
@@ -327,24 +253,24 @@
             flex-direction: column;
             justify-content: center;
             align-items: center;
-            padding: 90px 20px;
-            border-top: 2px solid #e5e7eb;
+            padding: 70px 20px;
+            border-top: 1px solid #e5e7eb;
         }
 
         .skills-title {
             font-family: 'Anton', sans-serif;
-            font-size: 35px;
+            font-size: clamp(28px, 6vw, 36px);
             text-transform: uppercase;
             letter-spacing: 2px;
-            margin-bottom: 50px;
+            margin-bottom: 40px;
             text-align: center;
             color: #000000;
         }
 
         .skills-grid {
             display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 25px;
+            grid-template-columns: 1fr;
+            gap: 20px;
             max-width: 1000px;
             width: 100%;
         }
@@ -353,7 +279,7 @@
             background-color: #f9fafb;
             border: 1px solid #e5e7eb;
             border-radius: 20px;
-            padding: 30px 20px;
+            padding: 26px 20px;
             display: flex;
             flex-direction: column;
             align-items: center;
@@ -362,17 +288,17 @@
         }
 
         .skill-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.08);
+            transform: translateY(-4px);
+            box-shadow: 0 12px 25px rgba(0, 0, 0, 0.06);
         }
 
         .skill-icon-box {
-            width: 75px;
-            height: 75px;
+            width: 65px;
+            height: 65px;
             display: flex;
             justify-content: center;
             align-items: center;
-            margin-bottom: 20px;
+            margin-bottom: 16px;
         }
 
         .skill-icon-box img {
@@ -382,7 +308,7 @@
         }
 
         .skill-name {
-            font-size: 20px;
+            font-size: 18px;
             font-weight: 700;
             text-transform: uppercase;
             margin-bottom: 10px;
@@ -390,7 +316,7 @@
         }
 
         .skill-desc {
-            font-size: 14px;
+            font-size: 13.5px;
             color: #4b5563;
             line-height: 1.6;
             font-weight: 500;
@@ -405,24 +331,24 @@
             flex-direction: column;
             justify-content: center;
             align-items: center;
-            padding: 90px 20px;
-            border-top: 2px solid #e5e7eb;
+            padding: 70px 20px;
+            border-top: 1px solid #e5e7eb;
         }
 
         .projects-title {
             font-family: 'Anton', sans-serif;
-            font-size: 35px;
+            font-size: clamp(28px, 6vw, 36px);
             text-transform: uppercase;
             letter-spacing: 2px;
-            margin-bottom: 50px;
+            margin-bottom: 40px;
             text-align: center;
             color: #000000;
         }
 
         .projects-grid {
-            display: grid;
-            grid-template-columns: 1fr;
-            gap: 30px;
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
             max-width: 1000px;
             width: 100%;
         }
@@ -431,27 +357,20 @@
             background-color: #f9fafb;
             border: 1px solid #e5e7eb;
             border-radius: 20px;
-            padding: 25px;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
+            padding: 22px;
             transition: transform 0.3s ease, box-shadow 0.3s ease;
-        }
-
-        .project-card.featured-card {
-            grid-column: 1 / -1;
         }
 
         .project-flex {
             display: flex;
             flex-direction: column;
-            gap: 20px;
+            gap: 18px;
             align-items: stretch;
         }
 
         .project-img-box {
             width: 100%;
-            height: 200px;
+            height: 210px;
             flex-shrink: 0;
             border-radius: 14px;
             overflow: hidden;
@@ -460,7 +379,7 @@
             display: flex;
             justify-content: center;
             align-items: center;
-            padding: 6px;
+            padding: 4px;
         }
 
         .project-img-box img {
@@ -476,37 +395,38 @@
         }
 
         .project-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.08);
+            transform: translateY(-4px);
+            box-shadow: 0 12px 25px rgba(0, 0, 0, 0.06);
         }
 
         .project-tag {
             display: inline-block;
             background-color: #ff0000;
             color: #ffffff;
-            font-size: 11px;
+            font-size: 10.5px;
             font-weight: 700;
             padding: 4px 12px;
             border-radius: 20px;
             text-transform: uppercase;
             letter-spacing: 1px;
-            margin-bottom: 12px;
+            margin-bottom: 10px;
         }
 
         .project-name {
-            font-size: 22px;
+            font-size: 20px;
             font-weight: 700;
             text-transform: uppercase;
-            margin-bottom: 10px;
+            margin-bottom: 8px;
             letter-spacing: 1px;
+            font-family: monospace, sans-serif;
         }
 
         .project-desc {
-            font-size: 14px;
+            font-size: 13.5px;
             color: #4b5563;
             line-height: 1.6;
             font-weight: 500;
-            margin-bottom: 16px;
+            margin-bottom: 14px;
         }
 
         .project-tech {
@@ -518,7 +438,7 @@
         .tech-badge {
             background-color: #e5e7eb;
             color: #000000;
-            font-size: 11px;
+            font-size: 10.5px;
             font-weight: 600;
             padding: 4px 10px;
             border-radius: 6px;
@@ -530,7 +450,7 @@
             width: 100%;
             background-color: #000000;
             color: #ffffff;
-            padding: 40px 20px;
+            padding: 45px 20px;
             display: flex;
             justify-content: center;
             align-items: center;
@@ -539,7 +459,7 @@
         .stats-grid {
             display: grid;
             grid-template-columns: repeat(2, 1fr);
-            gap: 30px;
+            gap: 25px;
             max-width: 1100px;
             width: 100%;
             text-align: center;
@@ -554,7 +474,7 @@
 
         .stat-number {
             font-family: 'Anton', sans-serif;
-            font-size: 42px;
+            font-size: 38px;
             color: #ff0000;
             letter-spacing: 1.5px;
             line-height: 1;
@@ -562,7 +482,7 @@
         }
 
         .stat-label {
-            font-size: 12px;
+            font-size: 11.5px;
             font-weight: 700;
             text-transform: uppercase;
             letter-spacing: 1px;
@@ -578,18 +498,18 @@
             flex-direction: column;
             justify-content: center;
             align-items: center;
-            padding: 80px 20px;
+            padding: 70px 20px;
             border-top: 1px solid #e5e7eb;
         }
 
         .faq-header {
             text-align: center;
-            margin-bottom: 40px;
+            margin-bottom: 35px;
         }
 
         .faq-title {
             font-family: 'Inter', sans-serif;
-            font-size: 28px;
+            font-size: 26px;
             font-weight: 800;
             letter-spacing: -0.5px;
             color: #111827;
@@ -597,7 +517,7 @@
         }
 
         .faq-subtitle {
-            font-size: 14px;
+            font-size: 13.5px;
             color: #6b7280;
             font-weight: 500;
         }
@@ -620,7 +540,7 @@
 
         .faq-question-btn {
             width: 100%;
-            padding: 18px 20px;
+            padding: 16px 18px;
             background: transparent;
             border: none;
             outline: none;
@@ -630,7 +550,7 @@
             cursor: pointer;
             text-align: left;
             font-family: 'Inter', sans-serif;
-            font-size: 15px;
+            font-size: 14.5px;
             font-weight: 700;
             color: #111827;
         }
@@ -647,8 +567,8 @@
             max-height: 0;
             overflow: hidden;
             transition: max-height 0.3s ease, padding 0.3s ease;
-            padding: 0 20px;
-            font-size: 14px;
+            padding: 0 18px;
+            font-size: 13.5px;
             color: #4b5563;
             line-height: 1.6;
             font-weight: 400;
@@ -660,7 +580,7 @@
 
         .faq-item.active .faq-answer {
             max-height: 250px;
-            padding-bottom: 18px;
+            padding-bottom: 16px;
         }
 
         /* Footer */
@@ -668,7 +588,7 @@
             width: 100%;
             background-color: #ffffff;
             border-top: 4px solid #000000;
-            padding: 50px 20px 30px 20px;
+            padding: 45px 20px 25px 20px;
             color: #111827;
         }
 
@@ -677,8 +597,8 @@
             flex-direction: column;
             max-width: 1100px;
             margin: 0 auto;
-            gap: 35px;
-            padding-bottom: 35px;
+            gap: 30px;
+            padding-bottom: 30px;
         }
 
         .footer-col {
@@ -686,14 +606,14 @@
         }
 
         .footer-heading {
-            font-size: 18px;
+            font-size: 17px;
             font-weight: 800;
             color: #111827;
-            margin-bottom: 12px;
+            margin-bottom: 10px;
         }
 
         .footer-text {
-            font-size: 14px;
+            font-size: 13.5px;
             color: #4b5563;
             line-height: 1.6;
         }
@@ -705,7 +625,7 @@
         }
 
         .info-item {
-            font-size: 14px;
+            font-size: 13.5px;
             color: #4b5563;
         }
 
@@ -722,58 +642,69 @@
 
         .footer-middle {
             border-top: 1px solid #f3f4f6;
-            padding-top: 30px;
+            padding-top: 25px;
             text-align: center;
         }
 
         .community-text {
-            font-size: 15px;
+            font-size: 14.5px;
             font-weight: 600;
             color: #111827;
-            margin-bottom: 15px;
+            margin-bottom: 14px;
         }
 
         .social-links {
             display: flex;
             justify-content: center;
-            gap: 15px;
-            margin-bottom: 30px;
+            gap: 14px;
+            margin-bottom: 25px;
         }
 
         .social-btn {
-            width: 44px;
-            height: 44px;
+            width: 42px;
+            height: 42px;
             border-radius: 50%;
             background-color: #000000;
             display: flex;
             justify-content: center;
             align-items: center;
             color: #ffffff;
-            font-size: 18px;
+            font-size: 17px;
             text-decoration: none;
         }
 
         .copyright-text {
-            font-size: 12px;
+            font-size: 11.5px;
             color: #9ca3af;
             text-align: center;
             font-weight: 500;
         }
 
-        /* Desktop media query override for larger screens */
-        @media (min-width: 769px) {
+        /* Tablet & Desktop Layouts (>= 768px) */
+        @media (min-width: 768px) {
             nav { padding: 22px 40px; }
-            .bg-text-container { top: 42%; }
-            .text-line-1 { font-size: 13vw; }
-            .text-line-2 { font-size: 8.8vw; }
-            .character-image { height: 55vh; }
-            .about-section, .skills-section, .projects-section, .faq-section { padding: 100px 40px; }
-            .skills-grid { grid-template-columns: repeat(2, 1fr); gap: 40px; }
-            .projects-grid { grid-template-columns: repeat(2, 1fr); gap: 40px; }
-            .project-flex { flex-direction: row; gap: 30px; align-items: center; }
-            .project-img-box { width: 260px; height: 190px; }
+            .hero-section { padding: 160px 40px 100px 40px; }
+            .about-section, .skills-section, .projects-section, .faq-section { padding: 90px 40px; }
+            .panda-image { width: 160px; }
+            
+            .skills-grid { 
+                grid-template-columns: repeat(2, 1fr); 
+                gap: 30px; 
+            }
+
+            .project-flex { 
+                flex-direction: row; 
+                gap: 28px; 
+                align-items: center; 
+            }
+            .project-img-box { 
+                width: 280px; 
+                height: 195px; 
+            }
+
             .stats-grid { grid-template-columns: repeat(4, 1fr); }
-            .stat-number { font-size: 3.2vw; }
+            .stat-number { font-size: 46px; }
+
             .footer-top { flex-direction: row; justify-content: space-between; gap: 50px; }
             .footer-col { flex: 1; }
         }
@@ -781,19 +712,10 @@
 </head>
 <body>
 
+    <!-- Circular Loading Screen -->
     <div id="loading-screen">
-        <div class="loader-content">
-            <div class="loader-row">
-                <div class="loader-track-area">
-                    <div class="loader-snail" id="loaderSnail"></div>
-                    <div class="loader-line-bg">
-                        <div class="loader-line-fill" id="loaderLineFill"></div>
-                    </div>
-                </div>
-                <div class="loader-percentage" id="loaderPercentage">28%</div>
-            </div>
-            <div class="loader-subtext">Wait, a second it may take a few time</div>
-        </div>
+        <div class="circle-spinner"></div>
+        <div class="loader-subtext">Loading...</div>
     </div>
 
     <nav>
@@ -814,8 +736,6 @@
             <h1 class="text-line-1">Generalist</h1>
             <h2 class="text-line-2">Software Developer</h2>
         </div>
-        
-        <img src="https://i.postimg.cc/8ccnbYN7/Chat-GPT-Image-Jun-13-2026-03-28-12-PM.png" alt="Sadiq Ahmed" class="character-image" referrerpolicy="no-referrer">
     </section>
 
     <section class="about-section" id="about">
@@ -823,7 +743,7 @@
             <div class="about-box">
                 <div class="about-name">Hey, I'm Sadiq Ahmed</div>
                 <div class="about-description">
-                    I am the Head of Developers at Winds Development and a highly educated professional with kind behavior. I am the creator of the Zyrax Bot for the live game 'LIVE INDIA', where I've also worked for hosts. I specialize in building clean, modern web experiences and am readily open to low-budget projects and custom collaborations. Let's create something epic together!
+                    I am the Head of Developers at Winds Development and a highly educated professional with kind behavior. I am the creator of the RAZE™ - BOT and The live game 'LIVE INDIA', where I've also worked for hosts. I specialize in building clean, modern web experiences and am readily open to low-budget projects and custom collaborations. Let's create something epic together!
                 </div>
             </div>
             <img src="https://i.postimg.cc/dQS4RnXP/Chat-GPT-Image-Jul-21-2026-04-22-47-PM.png" alt="Panda Character" class="panda-image" referrerpolicy="no-referrer">
@@ -850,7 +770,7 @@
                 </div>
                 <div class="skill-name">PYTHON</div>
                 <div class="skill-desc">
-                    Specialized in backend architecture, script automation, and advanced bot development like the Zyrax Bot for LIVE INDIA.
+                    Specialized in backend architecture, script automation, and advanced bot development like the RAZE™ - BOT for LIVE INDIA.
                 </div>
             </div>
 
@@ -881,16 +801,16 @@
         <h2 class="projects-title">OUR PROJECTS</h2>
         <div class="projects-grid">
             
-            <div class="project-card featured-card">
+            <div class="project-card">
                 <div class="project-flex">
                     <div class="project-img-box">
-                        <img src="https://i.postimg.cc/GttRhSFd/Screenshot-20260606-200116-Gallery.jpg" alt="Zyrax Bot Preview" referrerpolicy="no-referrer">
+                        <img src="https://i.postimg.cc/yY9KpxWj/Screenshot-20261009-181210-Gallery.jpg" alt="RAZE™ - BOT Preview" referrerpolicy="no-referrer">
                     </div>
                     <div class="project-details">
                         <span class="project-tag">Top Ranked Bot</span>
-                        <div class="project-name">ZYRAX-BOT</div>
+                        <div class="project-name">RAZE™ - BOT</div>
                         <div class="project-desc">
-                            ZYRAX-BOT is one of our flagship creations built completely by us! It is recognized among the top Discord bots in the gaming community, gaining immense fame across players and hosts of 'LIVE INDIA'. Equipped with high-speed automation, custom gaming utilities, and seamless real-time response capabilities.
+                            RAZE™ - BOT is one of our flagship creations built completely by us! It is recognized among the top Discord bots in the gaming community, gaining immense fame across discord users. Equipped with high-speed automation, custom gaming utilities, and seamless real-time response capabilities.
                         </div>
                         <div class="project-tech">
                             <span class="tech-badge">Python</span>
@@ -902,8 +822,11 @@
                 </div>
             </div>
 
-            <div class="project-card featured-card">
+            <div class="project-card">
                 <div class="project-flex">
+                    <div class="project-img-box">
+                        <img src="https://i.postimg.cc/90hxL4fy/Screenshot-20260721-222733-Gallery.jpg" alt="Live India Game Preview" referrerpolicy="no-referrer">
+                    </div>
                     <div class="project-details">
                         <span class="project-tag">Open World Game</span>
                         <div class="project-name">LIVE INDIA</div>
@@ -917,13 +840,10 @@
                             <span class="tech-badge">Multiplayer Gaming</span>
                         </div>
                     </div>
-                    <div class="project-img-box">
-                        <img src="https://i.postimg.cc/90hxL4fy/Screenshot-20260721-222733-Gallery.jpg" alt="Live India Game Preview" referrerpolicy="no-referrer">
-                    </div>
                 </div>
             </div>
 
-            <div class="project-card featured-card">
+            <div class="project-card">
                 <div class="project-flex">
                     <div class="project-img-box">
                         <img src="https://i.postimg.cc/L6fPHyNB/Screenshot-20260721-223453-Chrome.jpg" alt="Web Suite Preview" referrerpolicy="no-referrer">
@@ -944,8 +864,11 @@
                 </div>
             </div>
 
-            <div class="project-card featured-card">
+            <div class="project-card">
                 <div class="project-flex">
+                    <div class="project-img-box">
+                        <img src="https://i.postimg.cc/kXnC4Gy5/Screenshot-20260721-223828-Gallery.jpg" alt="Host 24/7 Preview" referrerpolicy="no-referrer">
+                    </div>
                     <div class="project-details">
                         <span class="project-tag">24/7 Server Hosting</span>
                         <div class="project-name">HOST 24/7</div>
@@ -958,9 +881,6 @@
                             <span class="tech-badge">Low Price</span>
                             <span class="tech-badge">24/7 Uptime</span>
                         </div>
-                    </div>
-                    <div class="project-img-box">
-                        <img src="https://i.postimg.cc/kXnC4Gy5/Screenshot-20260721-223828-Gallery.jpg" alt="Host 24/7 Preview" referrerpolicy="no-referrer">
                     </div>
                 </div>
             </div>
@@ -1061,7 +981,7 @@
             <div class="community-text">Connect With Community Channels</div>
             <div class="social-links">
                 <a href="https://www.instagram.com/sadiq_siddiqui123?igsh=b3huMDZ0emsxYXo1" target="_blank" class="social-btn" title="Instagram"><i class="fa-brands fa-instagram"></i></a>
-                <a href="https://dsc.gg/zyrax" target="_blank" class="social-btn" title="Discord"><i class="fa-brands fa-discord"></i></a>
+                <a href="https://discord.gg/WYyJKGAKkM" target="_blank" class="social-btn" title="Discord"><i class="fa-brands fa-discord"></i></a>
                 <a href="https://mail.google.com/mail/?view=cm&to=developmentwinds@gmail.com" target="_blank" class="social-btn" title="Gmail"><i class="fa-solid fa-envelope"></i></a>
             </div>
             <div class="copyright-text">
@@ -1071,31 +991,18 @@
     </footer>
 
     <script>
-        let currentPercent = 28;
-        const percentageEl = document.getElementById('loaderPercentage');
-        const lineFillEl = document.getElementById('loaderLineFill');
-        const snailEl = document.getElementById('loaderSnail');
-        const loadingScreen = document.getElementById('loading-screen');
-
-        const loadingInterval = setInterval(() => {
-            currentPercent += 2; 
-            if (currentPercent > 100) {
-                currentPercent = 100;
+        // Reliable loader hide function with fallback
+        function hideLoader() {
+            const loadingScreen = document.getElementById('loading-screen');
+            if (loadingScreen && loadingScreen.style.visibility !== 'hidden') {
+                loadingScreen.style.opacity = '0';
+                loadingScreen.style.visibility = 'hidden';
             }
+        }
+        window.addEventListener('load', hideLoader);
+        setTimeout(hideLoader, 1000); // Max 1s wait fallback
 
-            percentageEl.textContent = currentPercent + '%';
-            lineFillEl.style.width = currentPercent + '%';
-            snailEl.style.left = currentPercent + '%';
-
-            if (currentPercent === 100) {
-                clearInterval(loadingInterval);
-                setTimeout(() => {
-                    loadingScreen.style.opacity = '0';
-                    loadingScreen.style.visibility = 'hidden';
-                }, 300);
-            }
-        }, 40);
-
+        // FAQ Toggle Logic
         const faqItems = document.querySelectorAll('.faq-item');
         faqItems.forEach(item => {
             const btn = item.querySelector('.faq-question-btn');
@@ -1110,6 +1017,7 @@
             });
         });
 
+        // Dropdown Menu Logic
         const menuBtn = document.getElementById('menuBtn');
         const dropdownMenu = document.getElementById('dropdownMenu');
 
