@@ -992,16 +992,14 @@
     </footer>
 
     <script>
-        // Yahan apne Postimages links rakhe hain (502 aane par niche wala fallback chalega)
         const IMAGE_URLS = {
             'img-panda': 'https://i.postimg.cc/dQS4RnXP/Chat-GPT-Image-Jul-21-2026-04-22-47-PM.png',
-            'img-zair': 'https://i.postimg.cc/N0bn1t3r/file-00000000749c82118ab4491868a117d5.png',
+            'img-zair': 'https://i.postimg.cc/fyLvdyf9/file-00000000749c82118ab4491868a117d5.png',
             'img-live-india': 'https://i.postimg.cc/yYbc3bpF/file-000000009f808211a9262dedd62822fd.png',
             'img-web-suite': 'https://i.postimg.cc/L6fPHyNB/Screenshot-20260721-223453-Chrome.jpg',
             'img-host-247': 'https://i.postimg.cc/kXnC4Gy5/Screenshot-20260721-223828-Gallery.jpg'
         };
 
-        // Clean SVG fallback generator jab Postimages 502 error de
         function makeFallbackSvg(label) {
             const safeText = String(label || 'PREVIEW').slice(0, 24);
             const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="600" height="400" viewBox="0 0 600 400">
