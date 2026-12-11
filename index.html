@@ -199,7 +199,7 @@
             position: relative;
             z-index: 30;
             border-top: 1px solid #e5e7eb;
-            padding: 60px 20px;
+            padding: 65px 20px;
         }
 
         .about-container {
@@ -233,16 +233,16 @@
             font-size: clamp(13px, 3.2vw, 15px);
             color: #d97706;
             font-weight: 600;
-            line-height: 1.6;
+            line-height: 1.65;
         }
 
         .panda-image {
             width: 110px;
-            height: 110px;
-            object-fit: cover;
-            border-radius: 12px;
+            height: auto;
+            object-fit: contain;
+            border-radius: 0;
             flex-shrink: 0;
-            background-color: #f3f4f6;
+            background-color: transparent;
         }
 
         /* Skills Section */
@@ -686,7 +686,7 @@
             nav { padding: 22px 40px; }
             .hero-section { padding: 160px 40px 100px 40px; }
             .about-section, .skills-section, .projects-section, .faq-section { padding: 90px 40px; }
-            .panda-image { width: 160px; height: 160px; }
+            .panda-image { width: 160px; height: auto; }
 
             .skills-grid {
                 grid-template-columns: repeat(2, 1fr);
@@ -744,7 +744,7 @@
             <div class="about-box">
                 <div class="about-name">Hey, I'm Sadiq Ahmed</div>
                 <div class="about-description">
-                    I am the Head of Developers at Winds Development and a highly educated professional with kind behavior. I am the creator of the 𝗭𝗔𝗜𝗥™ - BOT and The live game 'LIVE INDIA', where I've also worked for hosts. I specialize in building clean, modern web experiences and am readily open to low-budget projects and custom collaborations. Let's create something epic together!
+                    I am the Head of Developers at Winds Development, actively leading 9 projects across automation bots, interactive games, custom web platforms, and hosting infrastructure. Alongside flagship creations like <strong>ZAIR™ - BOT</strong>, my portfolio includes <strong>Siyaa</strong> (Music Bot), <strong>Skull</strong> (Z+Security Bot), <strong>Live-India</strong> (Open World Game), <strong>Mkb-Aag</strong> (Meme Base Game), as well as reliable <strong>Host Nodes and Scripts</strong>. Working closely with server hosts and communities, I focus on high-uptime systems, clean modern interfaces, and practical solutions—open to custom builds, collaborations, and budget-friendly projects alike.
                 </div>
             </div>
             <img id="img-panda" src="" alt="Panda Character" class="panda-image">
